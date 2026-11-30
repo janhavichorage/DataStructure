@@ -1,75 +1,130 @@
-
+#BST using Linked List
 class Node:
     def __init__(self, value):
-        self.left = None
-        self.data = value
-        self.right = None
-
-
+        self.left=None
+        self.data=value
+        self.right=None
 class BST:
     def __init__(self):
-        self.root = None
-
+        self.root=None
+       
     def insert(self, new_node):
-        if self.root is None:
-            self.root = new_node
-            return
-
-        temp = self.root
-
-        while True:
-            if new_node.data < temp.data:
-                if temp.left is None:
-                    temp.left = new_node
-                    return
-                else:
-                    temp = temp.left
-
+        if self.root is None: ##BST is empty
+            self.root=new_node
+        else:
+            temp=self.root
+            while True:
+                if new_node.data<temp.data: #left subtree
+                    if temp.left is None:
+                        temp.left=new_node
+                        return
+                    else:
+                        temp=temp.left
+                else: #right subree
+                    if temp.right is None:
+                        temp.right=new_node
+                        return
+                    else:
+                        temp=temp.right
+    def del_node(self,rt,val):
+        if rt.left is None:
+            return rt.right
+        if rt.right is None:
+            return rt.left
+        succ=self.get_successor(rt)
+        rt.data=succ.data
+        rt.right=self.del_node(rt.right,succ.data)
+        return rt
+    def search(self,key):
+        temp=self.root
+        while temp:
+            if temp.data==key:
+                return True
+            elif key<=temp.data:
+                temp=temp.left
             else:
-                if temp.right is None:
-                    temp.right = new_node
-                    return
-                else:
-                    temp = temp.right
+                temp=temp.right
+        return False
+    
+    def get_successor(self,temp):
+        temp=temp.right
+        while temp.left is not  None:
+            temp=temp.left
+        return temp
 
 
-# Count total nodes
-def count_nodes(temp):
-    if temp is None:
-        return 0
-    else:
-        return 1 + count_nodes(temp.left) + count_nodes(temp.right)
+    def inorder(self, rt):
+        if rt is None:
+            return
+        else:
+            self.inorder(rt.left)
+            print(rt.data, end=" ")
+            self.inorder(rt.right)
+    def preorder(self, rt):
+        if rt is None:
+            return
+        else:
+            print(rt.data, end=" ")
+            self.preorder(rt.left)
+            self.preorder(rt.right)
+    def postorder(self, rt):
+        if rt is None:
+            return
+        else:
+            self.postorder(rt.left)
+            self.postorder(rt.right)
+            print(rt.data, end=" ")
+    def findminmax(self):
+        temp=self.root
+        while temp.left:
+            temp=temp.left
+        print("\nMin: ", temp.data)
+        temp=self.root
+        while temp.right:
+            temp=temp.right
+        print("\nMax: ", temp.data)
 
+    def level_order(self,rt):
+        if rt is None:
+            print("BST is empty")
+            return
+        arr=[]
+        cnt=0 # for counting visited node
+        level=0
+        arr.append(rt)
+        while cnt <len(arr):
+            node_count=len(arr)-cnt #no of nodes to be visited
+            print("\nlevel:",level,end=" ")
+            for i in range (node_count):
+                temp=arr[cnt]
+                cnt+=1
+                print(temp.data,end=" ")
+                if temp.left :
+                    arr.append(temp.left)
+                if temp.right:
+                    arr.append(temp.right)
+        level+=1
+        print("\n height of the tree",level-1)
 
-# Count leaf nodes
-def count_leaf(temp):
-    if temp is None:
-        return 0
-    elif temp.left is None and temp.right is None:
-        return 1
-    else:
-        return count_leaf(temp.left) + count_leaf(temp.right)
+    
 
-
-# Count non-leaf nodes
-def count_nonleaf(temp):
-    if temp is None:
-        return 0
-    elif temp.left is None and temp.right is None:
-        return 0
-    else:
-        return 1 + count_nonleaf(temp.left) + count_nonleaf(temp.right)
-
-
-btree = BST()
-
-btree.insert(Node(10))
-btree.insert(Node(5))
-btree.insert(Node(2))
-btree.insert(Node(25))
-btree.insert(Node(13))
-btree.insert(Node(40))
-
-print("Total Nodes:", count_nodes(btree.root))
-print("Leaf Nodes:", count_leaf(btree.root))
-print("Non-Leaf Nodes:", count_nonleaf(btree.root))
+b1=BST()
+b1.insert(Node(100))
+b1.insert(Node(10))
+b1.insert(Node(450))
+b1.insert(Node(0))
+b1.insert(Node(65))
+b1.insert(Node(300))
+print("\nInorder: ")
+b1.inorder(b1.root)
+#print("\nNo of nodes: ",b1.cnt)
+#print("\nPreorder: ")
+#b1.preorder(b1.root)
+#print("\nPostorder: ")
+#b1.postorder(b1.root)
+#b1.findminmax()
+#b1.del_node(b1.root,2)
+#print("\n After Deleting:",end="")
+b1.inorder(b1.root)
+print("\nLevel order traversal:")
+b1.level_order(b1.root)
